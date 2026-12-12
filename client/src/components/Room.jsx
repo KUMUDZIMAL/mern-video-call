@@ -89,7 +89,9 @@ function Room({ userName, roomId, onLeave }) {
         localStreamRef.current = stream
         setLocalStream(stream)
 
-        const serverUrl = import.meta.env.VITE_SERVER_URL || window.location.origin
+        const envUrl = (import.meta.env.VITE_SERVER_URL || '').trim()
+        const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        const serverUrl = envUrl || (isLocalhost ? window.location.origin : 'https://mern-video-server.fly.dev')
         const socket = io(serverUrl)
         socketRef.current = socket
 
